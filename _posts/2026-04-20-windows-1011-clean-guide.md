@@ -62,6 +62,18 @@ my preset features :
 
 ### 3️⃣ Put into the root of the directory
 
+#### Prepare The USB Drive
+
+1. Insert usb drive
+2. Open `diskpart`
+3. `list disk` List out all the connected disks
+4. `select disk #` Select the usb drive  (Replace # with disk number)
+5. `detail disk` (Optional) to confirm the usb drive to avoid accidental reformat
+6. `clean` to wipe disk (! Irreversible, Make sure you select the correct disk !)
+7. `create partition primary` Create partition
+8. `format fs=[x] quick` Format partition. (Replace x with desired format. ntfs, exfat,fat32,etc) Make sure the partition/volume is selected first
+9. `Exit`
+
 #### Ventoy Method (Recommended)
 
 1. Proceed with ventoy routine. Install through terminal: `winget install Ventoy.Ventoy -h` or [manually](https://www.ventoy.net/)
@@ -77,7 +89,7 @@ my preset features :
 1. Proceed with rufus routine. Install through `winget install Rufus.Rufus -h` or [manually](https://rufus.ie/en/)
 2. Load ISO into the USB through rufus
 3. Uncheck any custom rufus setting on loading the ISO
-4. Put the autounattend.xml file into the `root` of the usb drive. e.g. `F:\`
+4. Put the `autounattend.xml` file into the `root` of the usb drive. e.g. `F:\`
 5. Boot into usb drive and proceed with reformat and reinstall [routine]({% post_url 2026-04-21-windows-diskpart-reformat-guide %})
 
 #### ❗Important Mention
