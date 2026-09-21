@@ -56,7 +56,7 @@ my preset features :
 * No hack, No modification, only registry entry
 * Disabled "Finish setup your windows with Microsoft Account" after restart
 * Disabled password expiry
-* tldr ; It's like the good old windows xp and windows 7 era
+* tldr ; It's like the good old Windows XP and Windows 7 era
 
 ---
 
@@ -71,26 +71,23 @@ my preset features :
 5. `detail disk` (Optional) to confirm the usb drive to avoid accidental reformat
 6. `clean` to wipe disk (! Irreversible, Make sure you select the correct disk !)
 7. `create partition primary` Create partition
-8. `format fs=[x] quick` Format partition. (Replace x with desired format. ntfs, exfat,fat32,etc) Make sure the partition/volume is selected first
+8. `format fs=[x] quick` Format partition. (Replace [x] with desired format. ntfs, exfat,fat32,etc) Make sure the partition/volume is selected first
+9. `assign letter=[y]` (Optional) To assign drive letter if not yet assigned. Replace [y] with the next available letter
 9. `Exit`
 
-#### Ventoy Method (Recommended)
+#### Use Ventoy To Make It Bootable
 
-1. Proceed with ventoy routine. Install through terminal: `winget install Ventoy.Ventoy -h` or [manually](https://www.ventoy.net/)
-2. Install Anyburn through terminal: `winget install PowerSoftware.AnyBurn -h` or [manually](https://www.anyburn.com/)
+1. Install through terminal with admin: `winget install Ventoy.Ventoy -h` or [manually](https://www.ventoy.net/)
+2. Install Anyburn through terminal with admin: `winget install PowerSoftware.AnyBurn -h` or [manually](https://www.anyburn.com/)
 3. Open Anyburn and Select "Edit Image File"
 4. Insert `autounattend.xml` into ISO
-5. Save ISO
-6. Copy paste ISO into ventoy usb drive prepared earlier
-7. Boot into usb drive and proceed with reformat and reinstall [routine]({% post_url 2026-04-21-windows-diskpart-reformat-guide %})
+5. Save ISO. Close Anyburn after completed.
+6. Open `ventoy2disk`
+7. Make target usb drive bootable with secure boot support and GPT partition style. Close Ventoy after completed
+8. Copy paste ISO into ventoy usb drive prepared earlier
+9. Boot into usb drive and proceed with reformat and reinstall [routine]({% post_url 2026-04-21-windows-diskpart-reformat-guide %})
 
-#### Rufus Method
-
-1. Proceed with rufus routine. Install through `winget install Rufus.Rufus -h` or [manually](https://rufus.ie/en/)
-2. Load ISO into the USB through rufus
-3. Uncheck any custom rufus setting on loading the ISO
-4. Put the `autounattend.xml` file into the `root` of the usb drive. e.g. `F:\`
-5. Boot into usb drive and proceed with reformat and reinstall [routine]({% post_url 2026-04-21-windows-diskpart-reformat-guide %})
+(You can also use your own preferred usb boot drive creator like Rufus and Balena Etcher)
 
 #### ❗Important Mention
 
@@ -123,3 +120,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& ([ScriptBlock]::Cr
 ```
 or
 [manually](https://massgrave.dev/windows10_eol)
+
+---
+
+#### Windows Hello
+
+To reenable facial recognition, go to:
+
+`Settings > System > Optional Features > See Available Features > Add Facial Recognition (Windows Hello)`
